@@ -1,0 +1,393 @@
+
+/* 1. Global Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #0f172a;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --light-blue: #eff6ff;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #dbe3ee;
+    --success: #15803d;
+    --danger: #dc2626;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* 2. Header */
+
+.header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    background: var(--blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.header h2 {
+    font-size: 20px;
+}
+
+.header p {
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.portal-tag {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #bfdbfe;
+}
+
+/*  3. Main Container */
+
+.main-container {
+    max-width: 760px;
+    width: 92%;
+    margin: 45px auto;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.intro h1 {
+    color: var(--primary);
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 4. Calculator Card */
+
+.calculator-card {
+    background: var(--white);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+    border: 1px solid var(--border);
+}
+
+/*  5. Section Headings */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.subject-heading {
+    margin-top: 35px;
+}
+
+.section-number {
+    background: var(--light-blue);
+    color: var(--blue);
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/*  6. Form Styling */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 14px;
+    color: var(--primary);
+    transition: 0.3s ease;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* 7. Buttons */
+
+.button-group {
+    display: flex;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+button {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.calculate-btn {
+    flex: 1;
+    background: var(--blue);
+    color: var(--white);
+}
+
+.calculate-btn:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+}
+
+.reset-btn {
+    background: #e2e8f0;
+    color: var(--primary);
+}
+
+.reset-btn:hover {
+    background: #cbd5e1;
+}
+
+/* 8. Result Section */
+
+.result-section {
+    display: none;
+    margin-top: 32px;
+    padding: 25px;
+    background: var(--light-blue);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+}
+
+.result-section.show {
+    display: block;
+}
+
+.result-section h2 {
+    color: var(--primary);
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.result-item {
+    background: var(--white);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.result-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.result-item strong {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.subject-result {
+    margin-top: 15px;
+    border-top: 1px solid #bfdbfe;
+    padding-top: 15px;
+}
+
+.subject-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #dbeafe;
+    font-size: 14px;
+}
+
+.result-status {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.result-status.pass {
+    color: var(--success);
+    background: #dcfce7;
+}
+
+.result-status.fail {
+    color: var(--danger);
+    background: #fee2e2;
+}
+
+.result-error {
+    color: var(--danger);
+    background: #fee2e2;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+/* 9. Grading Information */
+
+.info-card {
+    margin-top: 25px;
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.info-card h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.grade-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.grade-list span {
+    padding: 10px;
+    background: var(--light-blue);
+    color: #1e40af;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pass-note {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 10. Footer */
+
+.footer {
+    background: var(--primary);
+    color: #cbd5e1;
+    padding: 25px;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 50px;
+}
+
+  /*    11. Responsive Design  */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 16px 5%;
+    }
+
+    .portal-tag {
+        display: none;
+    }
+
+    .main-container {
+        margin: 25px auto;
+    }
+
+    .intro h1 {
+        font-size: 25px;
+    }
+
+    .calculator-card {
+        padding: 22px 17px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-list {
+        grid-template-columns: 1fr;
+    }
+}
